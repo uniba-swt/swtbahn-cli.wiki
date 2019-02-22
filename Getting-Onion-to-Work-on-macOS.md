@@ -1,0 +1,8 @@
+1. Clone the master branch of [Onion](https://github.com/davidmoreno/onion)
+2. [CMakeLists.txt](https://github.com/davidmoreno/onion/blob/master/CMakeLists.txt): Change the CMake minimum required version to 3.6. Delete the CMake policy command.
+3. Remove the deprecated use of `sem_init(...)` from [/src/onion/poller_libev.c](https://github.com/davidmoreno/onion/blob/master/src/onion/poller_libev.c) and [/src/onion/poller_libevent.c](https://github.com/davidmoreno/onion/blob/master/src/onion/poller_libevent.c) and implement proper freeing of semaphores:
+   1. Update the `onion_poller_t` struct to use a pointer to a semaphore: `sem_t *sem;`
+   2. In `onion_poller_new(...)`, replace `sem_init(&ret->sem, 0, 1)` with `ret->sem = sem_open("/poller", O_CREAT, 0, 1)`.
+   3. In `onion_poller_free(...)`, insert `sem_close(p->sem); sem_unlink("/poller");` at the start of the function.
+   4. In `onion_poller_poll(...)`, there is no need for getting the address of the semaphore. Simply use `poller->sem` and `poller->sem` instead.
+4. Remove compilation warnings by including `<strings.h>`, `<stdlib.h>`, and `<alloca.h>`, by using `%lld` for printf, and by using the correct `onion_poller_slot_type_e` parameter type.
