@@ -6,3 +6,5 @@
    3. In `onion_poller_free(...)`, insert `sem_close(p->sem); sem_unlink("/poller");` at the start of the function.
    4. In `onion_poller_poll(...)`, there is no need for getting the address of the semaphore. Simply use `poller->sem` and `poller->sem` instead.
 4. Remove compilation warnings by including `<strings.h>`, `<stdlib.h>`, and `<alloca.h>`, by using `%lld` for printf, and by using the correct `onion_poller_slot_type_e` parameter type.
+5. Run CMake from the build directory: `cmake ..`
+5. Compile the static Onion C library (dynamic C++ library does not compile): `make onion_static`
