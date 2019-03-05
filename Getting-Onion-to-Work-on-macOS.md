@@ -1,3 +1,5 @@
+> A fork of onion with following changes can be found at https://github.com/uniba-swt/onion
+
 1. Clone the master branch of [Onion](https://github.com/davidmoreno/onion)
 2. [CMakeLists.txt](https://github.com/davidmoreno/onion/blob/master/CMakeLists.txt): Change the CMake minimum required version to 3.6. Delete the CMake policy command.
 3. Remove the deprecated use of `sem_init(...)` from [/src/onion/poller_libev.c](https://github.com/davidmoreno/onion/blob/master/src/onion/poller_libev.c) and [/src/onion/poller_libevent.c](https://github.com/davidmoreno/onion/blob/master/src/onion/poller_libevent.c) and implement proper freeing of semaphores:
@@ -7,4 +9,4 @@
    4. In `onion_poller_poll(...)`, simply use `poller->sem` and `poller->sem`.
 4. Resolve some of the compilation warnings by including `<strings.h>`, `<stdlib.h>`, and `<alloca.h>`, by using `%lld` for printf, and by using the correct `onion_poller_slot_type_e` parameter type.
 5. Run CMake from the build directory: `cmake ..`
-5. Compile the static Onion C library (dynamic C++ library does not compile): `make onion_static`
+6. Compile the static Onion C library (dynamic C++ library does not compile): `make onion_static`
