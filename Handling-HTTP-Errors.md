@@ -3,7 +3,7 @@
 1. Set the response header as usual
 2. Set the message to send back to the client
 3. Set the [HTTP response code](https://coralbits.com/static/onion/d8/d53/a00081.html#a2e239646600c9d69b6dfe5de925619d2)
-4. Return the server's response code
+4. Return the [server's response code](https://coralbits.com/static/onion/d5/d1e/a00103.html#ga3a8b8db0baa5282f57802ccd6bbddf09)
 
 ```c
 static onion_connection_status handler_root(void *_, onion_request *req, onion_response *res) {
