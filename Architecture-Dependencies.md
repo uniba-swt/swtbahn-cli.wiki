@@ -53,6 +53,7 @@ int main(int argc, char **argv) {
   x = x * 1000000;
   printf("%ld \n", x);
   printf("%ld \n", 4419 * 1000000);
+  printf("%s \n", typename(x));
 
   return 0;
 }
