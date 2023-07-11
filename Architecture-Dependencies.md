@@ -4,7 +4,10 @@ Arithmetic on the Raspberry Pi is compiler and processor dependent. As such, one
 ```
 $ file /usr/bin/arm-linux-gnueabihf-gcc-10
 
-/usr/bin/arm-linux-gnueabihf-gcc-10: ELF 32-bit LSB executable, ARM, EABI5 version 1 (GNU/Linux), dynamically linked, interpreter /lib/ld-linux-armhf.so.3, BuildID[sha1]=7330182b4f77faa5e39ef1a3788e88d36c372363, for GNU/Linux 3.2.0, stripped
+/usr/bin/arm-linux-gnueabihf-gcc-10: ELF 32-bit LSB executable, ARM, EABI5 version 1 (GNU/Linux), 
+dynamically linked, interpreter /lib/ld-linux-armhf.so.3, 
+BuildID[sha1]=7330182b4f77faa5e39ef1a3788e88d36c372363, 
+for GNU/Linux 3.2.0, stripped
 ```
 
 ### 2. Check the kernel architecture
