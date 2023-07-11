@@ -24,7 +24,7 @@ $ uname -m
 #include <limits.h>
 #include <stdint.h>
 
- #define typename(x) _Generic((x),                                                    \
+#define typename(x) _Generic((x),                                                     \
             _Bool: "_Bool",                  unsigned char: "unsigned char",          \
              char: "char",                     signed char: "signed char",            \
         short int: "short int",         unsigned short int: "unsigned short int",     \
