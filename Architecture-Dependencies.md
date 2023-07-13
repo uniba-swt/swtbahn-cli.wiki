@@ -13,6 +13,7 @@ for GNU/Linux 3.2.0, stripped
 ### 2. Check the kernel architecture
 ```
 $ uname -m
+armv7l
 ```
 
 ### 3. Check the actual data-types
