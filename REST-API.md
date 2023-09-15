@@ -1,19 +1,23 @@
 # REST API of the SWTbahn Server
-The organisation of the API is based on the functionalities needed by different user roles: administrator, controller, driver, uploader, and monitor.
-The API end points are defined in the `main` function of the [`server.c`](https://github.com/uniba-swt/swtbahn-cli/blob/master/server/src/server.c) file.
-
+The organisation of the API is based on the functionalities needed by different user roles: administrator, controller, driver, uploader, and monitor. The API end points are defined in the `main` function of the [`server.c`](https://github.com/uniba-swt/swtbahn-cli/blob/master/server/src/server.c) file. Note that all API calls return an HTTP response.
 
 ## Administrator
 Maintain overall control of a railway platform at all times.
 
 * `/admin/startup`: Starts up the digital railway control boards and initialises the railway components (e.g., points, signals, trains) to defaults.
+  * No arguments
+  * No return value
+* `/admin/shutdown`: Releases all grabbed trains and shuts down the digital railway control boards.
+  * No arguments
+  * No return value
+* `/admin/set-track-output`: Sets the power state of all track outputs.
   * Arguments:
-    * ...
-  * Returns:
-    * ...
-* `/admin/shutdown`: 
-* `/admin/set-track-output`: 
-* `/admin/set-verification-option`: 
+    * `state`: An integer, `0` (off), `1` (stop), `2` (soft_stop), or `3` (go), representing the requested power state of all track output.
+  * No return value
+* `/admin/set-verification-option`: Sets whether plugins will be verified upon upload.
+  * Arguments:
+    * `verification-option`: `true` (enable) or `false` (disable)
+  * No return value
 * `/admin/set-verification-url`: 
 * `/admin/release-train`: 
 * `/admin/set-dcc-train-speed`: 
