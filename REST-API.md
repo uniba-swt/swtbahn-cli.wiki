@@ -92,20 +92,20 @@ Upload, process, and manage external files.
 ## Monitor
 Provide real-time state information of a railway platform.
 
-* `/monitor/trains`: 
-* `/monitor/train-state`: 
-* `/monitor/train-peripherals`: 
-* `/monitor/track-outputs`: 
-* `/monitor/points`: 
-* `/monitor/signals`: 
-* `/monitor/point-aspects`: 
-* `/monitor/signal-aspects`: 
-* `/monitor/segments`: 
-* `/monitor/reversers`: 
-* `/monitor/peripherals`: 
-* `/monitor/verification-option`: 
-* `/monitor/verification-url`: 
-* `/monitor/granted-routes`: 
-* `/monitor/route`: 
-* `/monitor/debug`: 
-* `/monitor/debug_extra`: 
+* `/monitor/trains`: Get a list of trains.
+* `/monitor/train-state`: Get the state of a train.
+* `/monitor/train-peripherals`: Get a list of peripherals of a train.
+* `/monitor/track-outputs`: Get a list of track outputs.
+* `/monitor/points`: Get a list of points.
+* `/monitor/signals`: Get a list of signals.
+* `/monitor/point-aspects`: Get the aspects of a point.
+* `/monitor/signal-aspects`: Get the aspects of a signal.
+* `/monitor/segments`: Get a list of segments.
+* `/monitor/reversers`: Get a list of track loop reversers.
+* `/monitor/peripherals`: Get a list of peripherals.
+* `/monitor/verification-option`: Get whether plugins will be verified upon upload.
+* `/monitor/verification-url`: Get the URL to the verification server.
+* `/monitor/granted-routes`: Get a list of granted routes.
+* `/monitor/route`: Get the details of a route.
+* `/monitor/debug`: Get debugging information related to the dynamic containers.
+* `/monitor/debug_extra`: Get extra debugging information related to the dynamic containers.
