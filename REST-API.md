@@ -4,23 +4,34 @@ The organisation of the API is based on the functionalities needed by different 
 ## Administrator
 Maintain overall control of a railway platform at all times.
 
-* `/admin/startup`: Starts up the digital railway control boards and initialises the railway components (e.g., points, signals, trains) to defaults.
-  * No arguments
-  * No return value
-* `/admin/shutdown`: Releases all grabbed trains and shuts down the digital railway control boards.
-  * No arguments
-  * No return value
-* `/admin/set-track-output`: Sets the power state of all track outputs.
+* `/admin/startup`: Start up the digital railway control boards and initialises the railway components (e.g., points, signals, trains) to defaults.
+  * No arguments.
+  * No return value.
+* `/admin/shutdown`: Release all grabbed trains and shuts down the digital railway control boards.
+  * No arguments.
+  * No return value.
+* `/admin/set-track-output`: Set the power state of all track outputs.
   * Arguments:
-    * `state`: An integer, `0` (off), `1` (stop), `2` (soft_stop), or `3` (go), representing the requested power state of all track output.
-  * No return value
-* `/admin/set-verification-option`: Sets whether plugins will be verified upon upload.
+    * `state`: An integer, `0` (off), `1` (stop), `2` (soft_stop), or `3` (go), of the requested power state of all track output.
+  * No return value.
+* `/admin/set-verification-option`: Set whether plugins will be verified upon upload.
   * Arguments:
-    * `verification-option`: `true` (enable) or `false` (disable)
-  * No return value
-* `/admin/set-verification-url`: 
-* `/admin/release-train`: 
-* `/admin/set-dcc-train-speed`: 
+    * `verification-option`: `true` (enable) or `false` (disable).
+  * No return value.
+* `/admin/set-verification-url`: Set the URL of the verification server to use for verification on upload.
+  * Arguments:
+    * `verification-url`: A string of the URL.
+  * No return value.
+* `/admin/release-train`: Release a grabbed train.
+  * Arguments:
+    * `train`: A string of the train's name.
+  * No return value.
+* `/admin/set-dcc-train-speed`: Set the DCC speed step of a train.
+  * Arguments:
+    * `train`: A string of the train's name.
+    * `speed`: An integer (0 to 126) of the requested DCC speed step.
+    * `track-output`: A string of the master BiDiB digital control board to broadcast the requested DCC speed step.
+  * No return value.
 
 
 ## Controller
