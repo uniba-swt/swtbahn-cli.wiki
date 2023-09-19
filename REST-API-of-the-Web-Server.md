@@ -92,6 +92,7 @@ Upload, process, and manage external files.
 Provide real-time state information of a railway platform.
 
 * `/monitor/trains`: Get a list of trains.
+    * Returns a multiline string. Each line contains information on one train each; in the format: `<train name> - grabbed: <yes|no>`
 * `/monitor/train-state`: Get the state of a train.
 * `/monitor/train-peripherals`: Get a list of peripherals of a train.
 * `/monitor/track-outputs`: Get a list of track outputs.
