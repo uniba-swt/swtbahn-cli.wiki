@@ -92,15 +92,78 @@ Upload, process, and manage external files.
 Provide real-time state information of a railway platform.
 
 * `/monitor/trains`: Get a list of trains.
-    * Returns a multiline string. Each line contains information on one train each; in the format: `<train name> - grabbed: <yes|no>`
+    * Current: Returns a multiline string. Each line contains information on one train each; in the format: `<train name> - grabbed: <"yes"|"no">`
+    * Proposed: Set of "train" objects. Each train object contains:
+        * grabbed: boolean  - whether train is grabbed or not
+        * name: string      - name of the train
+        * routeID: string   - if any route is granted to this train, its ID is given here. If no route is granted to this train, empty str or "none" (tbd.)
 * `/monitor/train-state`: Get the state of a train.
+    * Current: String with the following information:
+        * `grabbed: <"yes"|"no">`
+        * ` - on segment: <"no"|seg_string>`
+            * seg_string: `segmentID [, segmentID]*`
+        * ` - on block: <"no"|block_id>`
+        * ` - orientation: <"left"|"right">`
+        * ` - speed step: <number>`
+        * ` - detected speed: <number> km/h`
+        * ` - direction: <"forwards"|"backwards">`
+    * Proposed: "train"(-info) object with the following information:
+        * grabbed: boolean
+        * on_segments: set(? tbd) of strings
+        * on_block: string
+        * orientation: string ("left"|"right")
+        * direction: string ("forwards"|"backwards")
+        * speed_step: number
+        * detected_speed_kmh: number
+        * route_id: string (see doc. for monitor/trains)
 * `/monitor/train-peripherals`: Get a list of peripherals of a train.
+    * Current: Multiline string, with one peripheral per line. Each line has format: `<peripheral-id> - state: <"on"|"off">`
+    * Proposed: List/Set (?) off "peripheral" objects. Each has info/fields:
+        * id: string
+        * is_on: boolean
 * `/monitor/track-outputs`: Get a list of track outputs.
+    * Current: Multiline string, with one track output per line. Each line has the form `<track-output-id> - state: <state>` where `state` can be one of "off", "stop", "soft stop", "go", "go + ignore watchdog", "prog", "prog busy", "busy", "query".
+    * Proposed: List/Set (?) of "track-output" objects. Each has info/fields:
+        * id: string
+        * state: string
 * `/monitor/points`: Get a list of points.
+    * Current: Multiline string, with information on one point per line. Each line has the format: `<point-id> - state: <"unknown"|"normal"|"reverse"> <"(target state reached)"|"(target state not reached)">`
+    * Proposed: List/Set (?) of "point" objects. Each has info/fields:
+        * id: string
+        * target_state: string
+        * target_state_reached: boolean
+    * Proposed maybe: Add info... 
+        * possible_states: list of strings (to be discussed, as this can be retrieved with `monitor/point-aspects`)
+        * which track segment ID this point is related to
+        * in which "direction" it's stem points (not sure how one would do this for double-slip switches, and how this is to be integrated in libbidib. So, not very likely. This would help when building an automatic visualization of the tracks, which is prob. better done from bahnDSL directly?) 
 * `/monitor/signals`: Get a list of signals.
+    * Current: Multiline string, with information on one signal per line. Each line has the format: `<signal-id> - state: <"unknown"|aspect>` where `aspect` is a string representing the aspect of the signal, whose possible values depend on the specific signal (defined in the configuration files; as of 2023-09-19 in "bidib_track_config.yml" -> e.g. "aspect_caution", "aspect_go", "aspect_stop")
+    * Proposed: List/Set (?) of "signal" objects. Each has info/fields:
+        * id: string
+        * state: string
+    * Proposed maybe:
+        * orientation (direction?): string. indicates in what driving direction this signal is "relevant".
+        * possible_states: list of strings (to be discussed, as this can be retrieved with `monitor/signal-aspects`)
+        * signal_type: string with keyword/name of the type of signal; e.g., entry, exit, distant, shunt, platformlight
+        * distant_indicated_stop_signals: if the signal is a "distant"-type signal, list of signal-ids of the signals possibly indicated by it (it's "home" and "starting" signals (https://vicsig.net/index.php?page=infrastructure&section=signalling) it can "indicate"). In quite a few cases, this will only be one signal, but not always. If it's not a distant signal, empty list. 
+        * composit_signal_id: if signal is part of a composite (i.e., on one "mast" as another), give the string id of the composite form. E.g., signal46a would have "signal46" here.
+        * related_overlap_segment_id: string. (unlikely), (for entry, exit, and shunt signals, otherwise empty string or "none"). ID of the track segment that is the overlap segment at this signal; meaning that if a train travels in the direction/orientation of this signal, and reaches this overlap segment, it has overrun the signal. Potential issue: Would then also want to know the segment before the signal, i.e. where it is okay to stop before it. This could also be conveyed in a tuple: segment-id-1, signal-id, segment-id-2 -> indicates that segment-id-2 is overlap after this signal.
 * `/monitor/point-aspects`: Get the aspects of a point.
+    * Current: Comma/Space-separated string with the potential aspects of a point, in format: `<point-aspect-str> (, <point-aspect-str>)*`
 * `/monitor/signal-aspects`: Get the aspects of a signal.
+    * Current: Comma/Space-separated string with the potential aspects of a signal, in format: `<signal-aspect-str> (, <signal-aspect-str>)*`
 * `/monitor/segments`: Get a list of segments.
+    * Current: Multiline string, with information on one segment per line. Each line has format: `<segment-id> - occupied: <"yes trains: " <train-id|"unknown"> (", "<train-id|"unknown">)* |"no">`
+    * Proposed: List/Set (?) of "segment" objects. Each has info/fields:
+        * id: string
+        * occupied: boolean
+        * occupied_by: list of strings; name of occupiers, might be "unknown" if no name known. Empty if not occupied
+    * Proposed maybe (could also be a new endpoint where more detailed info on a single segment can be queried):
+        * is_overlap: boolean
+        * is_main: boolean
+        * is_reversable: boolean
+        * related_block: string
+        * SOMETHING FOR A "BLOCK" ENDPOINT: signals: list of URIs (or objects that contain URIs + ID) for signals "on" this block. The URIs point to the monitor/signal endpoint with the id of this signal, such that more info can easily be acquired.
 * `/monitor/reversers`: Get a list of track loop reversers.
 * `/monitor/peripherals`: Get a list of peripherals.
 * `/monitor/verification-option`: Get whether plugins will be verified upon upload.
