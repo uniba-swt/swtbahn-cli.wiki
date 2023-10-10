@@ -192,8 +192,8 @@ Provide real-time state information of a railway platform.
         * train: string
 
 * `/monitor/route`: Get the details of a route.
-    * Current: multiline string with information about a custom route, where the routeid is sent via form-data
-    * Format:  
+    * Current: multiline string with information about a custom route, where the routeid is sent via form-data (UNCLEAR)
+    * Format:  (OUTDATED/WRONG -> look at the indentation in the reply!! Relevant esp. for "status")
     `route id: <route-id>` Number  
     `source signal: <signal-id>` String  
     `destination signal: <signal-id>` String  
