@@ -165,10 +165,49 @@ Provide real-time state information of a railway platform.
         * related_block: string
         * SOMETHING FOR A "BLOCK" ENDPOINT: signals: list of URIs (or objects that contain URIs + ID) for signals "on" this block. The URIs point to the monitor/signal endpoint with the id of this signal, such that more info can easily be acquired.
 * `/monitor/reversers`: Get a list of track loop reversers.
+    * Current: multiline string, with information on one reverser per line. Each line has the format: `<reverser-id> - state <"unknown"|"on"|"off">`
+    * List / Set of "reversers" objects, each has info/fields:
+        *  reverser-id: string
+        *  state: string
+
 * `/monitor/peripherals`: Get a list of peripherals.
+    * Current: multline string with information on one peripheral per line. Each line has the format: `<peripheral-id>: <state-id> <state-value>`
+    * List / Set of "peripherals" objects, each has info/fields:
+        * peripheral-id: string
+        * state-id: string
+        * state-value: number
+
 * `/monitor/verification-option`: Get whether plugins will be verified upon upload.
+    * Current: singleline String with returns if the verifiaction is enabled, format: `verification-enabled: <"true"|"false">`
+    * verification-enabled: boolean
+
 * `/monitor/verification-url`: Get the URL to the verification server.
+    * Current: singleline String which returns the verification url, format: `verification-url: <"null"|url>`
+    * verification-url: string
+
 * `/monitor/granted-routes`: Get a list of granted routes.
+    * Current: multiline String with information on one granted route per line. Each line has the format: `<route-id>: <train>`
+    * List / Set of "granted routes"  objects, each has info/fields:
+        * route-id: number
+        * train: string
+
 * `/monitor/route`: Get the details of a route.
+    * Current: multiline string with information about a custom route, where the routeid is sent via form-data
+    * Format:  
+    `route id: <route-id>` Number  
+    `source signal: <signal-id>` String  
+    `destination signal: <signal-id>` String  
+    `orientation: <"clockwise"|"anticlockwise">` String  
+    `length: <length>` Number  
+    `path: <segment-id1>, <segment-id2>`Multiple Strings  
+    `sections: <section-id>` String  
+    `points: <point-id1>, <point-id2>` Multiple Strings  
+    `confliction route ids: <route-id1>, <route-id2>` Multiple Numbers  
+    `status: <status>` At the moment:  Empty  
+    `granted confliction route ids: <"none"|route-id>` List of Numbers  
+    `route clear: <"yes"|"no">` String  
+    `granted train: <"none"|train>` String  
+
 * `/monitor/debug`: Get debugging information related to the dynamic containers.
+
 * `/monitor/debug_extra`: Get extra debugging information related to the dynamic containers.
