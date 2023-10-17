@@ -171,7 +171,7 @@ Provide real-time state information of a railway platform.
         *  state: string
 
 * `/monitor/peripherals`: Get a list of peripherals.
-    * Current: multline string with information on one peripheral per line. Each line has the format: `<peripheral-id>: <state-id> <state-value>` (OUTDATED/WRONG)
+    * Current: multline string with information on one peripheral per line. Each line has the format: `<peripheral-id> - <state-id>: <state-value>`
     * List / Set of "peripherals" objects, each has info/fields:
         * peripheral-id: string
         * state-id: string
@@ -186,7 +186,7 @@ Provide real-time state information of a railway platform.
     * verification-url: string
 
 * `/monitor/granted-routes`: Get a list of granted routes.
-    * Current: multiline String with information on one granted route per line. Each line has the format: `<route-id>: <train>` (OUTDATED/WRONG)
+    * Current: multiline String with information on one granted route per line. Each line has the format: `route id: <route-id> train: <train>`
     * List / Set of "granted routes"  objects, each has info/fields:
         * route-id: number
         * train: string
