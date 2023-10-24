@@ -216,7 +216,7 @@ Provide real-time state information of a railway platform.
     `sections: <section-id>` String  
     `points: <point-id1>, <point-id2>` Multiple Strings  
     `confliction route ids: <route-id1>, <route-id2>` Multiple Numbers  
-    `status:` 
+    `status:`  
     `granted confliction route ids: <"none"|route-id>` List of Numbers  
     `route clear: <"yes"|"no">` String  
     `granted train: <"none"|train>` String  
