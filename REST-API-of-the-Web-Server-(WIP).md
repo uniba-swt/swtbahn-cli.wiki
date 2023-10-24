@@ -35,14 +35,27 @@ Maintain overall control of a railway platform at all times.
 
 ## Controller
 Select and control the track layout (points and signals) of a railway platform.
-
-* `/controller/release-route`: Release a route.
-* `/controller/set-point`: Set the aspect of a point.
-* `/controller/set-signal`: Set the aspect of a signal.
-* `/controller/set-peripheral`: Set the aspect of a peripheral.
-* `/controller/get-interlocker`: Get the name of the interlocker in use.
-* `/controller/set-interlocker`: Set an interlocker to use.
-* `/controller/unset-interlocker`: Unset an interlocker from use.
+- `/controller/release-route`: Release a route.
+	- Current: Sent a postrequest with requestdata schema `{"route-id": <route-id>}`
+	- Reponse: Empty, Statuscode 200
+- `/controller/set-point`: Set the aspect of a point.
+	- Current: Sent a postrequest with requestdata schema `{"point": <point-id>, "state" <"normal" | "reverse">}`
+	- Response: Empty, Statuscode 200
+- `/controller/set-signal`: Set the aspect of a signal.
+	- Current: Sent a postrequest with requestdata schema `{"signal": <signal-id>, "state": <"aspect_go" | "aspect_stop" | "aspect_caution" | "aspect_shunt"}`
+	- Response: Empty, Statuscode 200
+- `/controller/set-peripheral`: Set the aspect of a peripheral.
+	- Current: Sent a postrequest with schema `{"verification-url": <verification-url>}`
+	- Response: Empty, Statuscode 200
+- `/controller/get-interlocker`: Get the name of the interlocker in use.
+	- Current: Sent a empty postrequest
+	- Response: single line String with interlocker
+- `/controller/set-interlocker`: Set an interlocker to use.
+	- Current: Sent a postrequest with schema `{"interlocker": <interlocker>}`
+	- Response: Single Line String with interlocker, Statuscode 200
+- `/controller/unset-interlocker`: Unset an interlocker from use.
+	- Current: Sent a postrequest with schema `{"interlocker": <interlocker>}`
+	- Response: Empty, Statuscode 200
 
 
 ## Driver
