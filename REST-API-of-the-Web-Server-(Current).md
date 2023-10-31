@@ -1,1 +1,52 @@
 The organisation of the API is based on the functionalities needed by different user roles: administrator, controller, driver, uploader, and monitor. The API end points are defined in the main function of the [server.c](https://github.com/uniba-swt/swtbahn-cli/blob/master/server/src/server.c) file. Note that all APIs called using [HTTP POST methods](https://www.w3schools.com/python/ref_requests_post.asp), whose parameters may include data and files. All APIs return an HTTP response, e.g., OK or HTTP_BAD_REQUEST.
+
+# Administrator
+Maintain overall control of a railway platform at all times.
+## Startup
+Start up the digital railway control boards and initialises the railway components (e.g., points, signals, trains) to defaults.
+* Endpoint: /admin/startup
+* Parameters: None
+* Return values: None
+
+## Shutdown
+Release all grabbed trains and shuts down the digital railway control boards.
+* Endpoint: /admin/shutdown
+* Parameters: None
+* Return values: None
+
+## Setting the Track Output
+Set the power state of all track outputs.
+* Endpoint: /admin/set-track-output
+* Parameters: 
+  * `state`: integer: 0 - off, 1 - stop, 2 - soft_stop, 3 - go, state for the requested power state of all trackoutput
+* Return values: None
+
+## Setting the Verification Option
+Set whether plugins will be verified upon upload.
+* Endpoint: /admin/set-verification-option
+* Parameters:
+  * `verification-option`: boolean, true (enable) or false (disable)
+* Return values: None
+
+## Setting the Verification url
+Set the URL of the verification server to use for verification on upload.
+* Endpoint: /admin/set-verification-url
+* Parameters:
+  * `verification-url`: string with the verification server url
+* Return values: None
+
+## Releasing a train (forced)
+Release a grabbed train.
+* Endpoint: /admin/release-train
+* Parameters:
+  * `train`: string with the train's name
+* Return values: None
+
+## Setting the speed of a train
+Set the DCC speed step of a train.
+* Endpoint: /admin/set-dcc-train-speed
+* Parameters:
+  * `train`: string with the train's name
+  * `speed`: integer with the requested DCC speed step between `0` and `126`, inclusive
+  * `track-output`: string with the name of the digital railway control board to broadcast the requested DCC speed step.
+* Return values: None
