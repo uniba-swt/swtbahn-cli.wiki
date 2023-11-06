@@ -50,3 +50,20 @@ Set the DCC speed step of a train.
   * `speed`: integer with the requested DCC speed step between `0` and `126`, inclusive
   * `track-output`: string with the name of the digital railway control board to broadcast the requested DCC speed step.
 * Return values: None
+
+# Controller
+Select and control the tracklayout (points and signals) of a railway platform,.
+## Release a route
+Release a route.
+* Endpoint: /controller/release-route
+* Parameters:
+  * `route-id`: string with route-id
+* Return values: None
+
+## Set point
+Set the aspect of a point.
+* Endpoint: /controller/set-point
+* Parameters:
+  * `point`: string with point-id
+  * `state`: string normal or reverse
+* Return values: None
