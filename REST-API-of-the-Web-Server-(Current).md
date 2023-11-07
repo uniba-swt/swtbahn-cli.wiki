@@ -196,7 +196,57 @@ Perform an emergency stop for a grabbed train
   * `track-output`: String with the name of the digital railway control board
 * Return values: None
 
-## Set Train Peripheral
+## Set Train Peripheral [?]
 Set a peripheral of a grabbed train
 * Endpoint: /driver/set-train-peripheral
+* Parameters:
+  * `session-id`: Integer with session number
+  * `grab-id`: Integer with grab number
+  * `peripheral`: String with the name of the peripheral
+  * `state`: String with the state
+  * `track-output`: String with the name of the digital railway control board
+* Return values: None
 
+# Upload
+## Add an Engine
+Upload a train engine.
+* Endpoint: /upload/engine
+* Parameters:
+  * `file`: Enginefile
+* Return values: None
+
+## List Train engines
+Get a list of available train engines.
+* Endpoint: /upload/refresh-engines
+* Parameters: None
+* Return values:
+  * Multiline String with names of engines (one per line)
+   
+## Remove an Engine
+Delete an uploaded train engine.
+* Endpoint: /upload/remove-engine
+* Parameters:
+  * `engine-name`: String with the name of the engine to remove
+* Return values: None
+
+## Add an Interlocker
+Upload an interlocker.
+* Endpoint: /upload/interlocker
+* Parameters:
+  * `file`: File of the Interlocker
+* Return values: None
+
+
+## List interlockers
+Get a list of available interlockers.
+* Endpoint: /upload/refresh-interlockers
+* Parameters: None
+* Return values:
+  * Multiline String with list of interlocker names (one per line)
+
+## Remove an interlocker
+Delete an uploaded interlocker.
+* Endpoint: /upload/remove-interlocker
+* Parameters: 
+  * `interlocker-name`: String with the name of the interlocker to remove
+* Return values: None
