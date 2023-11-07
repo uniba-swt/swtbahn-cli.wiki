@@ -166,3 +166,37 @@ Drive a grabbed train along its granted route in automatic or manual mode
 * Return values:
   * Single line String: "Route [Route-ID] driving completed" when train has been driven.
 
+## Set speed
+Set the DCC speed of a grabbed train.
+* Endpoint: /driver/set-dcc-train-speed
+* Parameters:
+  * `session-id`: Integer with session number
+  * `grab-id`: Integer with grab number
+  * `speedd`: Integer with dcc speed between 0 and 126
+  * `track-output`: String with the name of the digital railway control board
+* Return values: None
+
+## Calibrate Speed Step
+Set the speed of a grabbed train to a in the configuration predefinied speed.
+* Endpoint: /driver/set-calibrated-train-speed
+* Parameters:
+  * `session-id`: Integer with session number
+  * `grab-id`: Integer with grab number 
+  * `speed`: Integer with speed between 0 and 999
+  * `track-output`: String with the name of the digital railway control board
+* Return values: None
+
+
+## Emergency Stop
+Perform an emergency stop for a grabbed train
+* Endpoint: /driver/set-train-emergency-stop
+* Parameters:
+  * `session-id`: Integer with session number
+  * `grab-id`: Integer with grab number 
+  * `track-output`: String with the name of the digital railway control board
+* Return values: None
+
+## Set Train Peripheral
+Set a peripheral of a grabbed train
+* Endpoint: /driver/set-train-peripheral
+
