@@ -250,3 +250,36 @@ Delete an uploaded interlocker.
 * Parameters: 
   * `interlocker-name`: String with the name of the interlocker to remove
 * Return values: None
+
+# Monitor
+Provide real-time state information of a railway platform.
+## List Trains
+Get a list of trains.
+* Endpoint: /monitor/trains
+* Parameters: None
+* Return values:
+  * Multiline String with all trains (one per line)
+
+## Get State of a train
+Get the state of a train.
+* Endpoint: /monitor/train-state
+* Parameters:
+  * `train`: String with train_id / trainname
+* Return values: Single line string with parameters
+  * `grabbed`: Boolean, train grabbed
+  * `on segment`: String segment-id
+  * `on block`: String block-id
+  * `orientation`: String with orientation of the train ("left" or "right")
+  * `speed step`: String with Speed step
+  * `detected Speed`: Integer with DCC speed
+  * `direction`: Integer with driving direction of the train ("forwards" or "backwards")
+
+## List peripherals
+Get a list of peripherals of a train.
+* Endpoint: /monitor/train-peripherals
+* Parameters:
+  * `train`: String with trainname
+* Return values: Multiline String 
+  * Name of Peripheral and Status (String: "on" or "off")
+
+
