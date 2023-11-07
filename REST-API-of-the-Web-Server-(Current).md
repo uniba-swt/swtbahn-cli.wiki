@@ -65,5 +65,43 @@ Set the aspect of a point.
 * Endpoint: /controller/set-point
 * Parameters:
   * `point`: string with point-id
-  * `state`: string normal or reverse
+  * `state`: string "normal" or "reverse"
 * Return values: None
+
+## Set a Signal
+Set the aspect of a signal.
+* Endpoint: /controller/set-signal
+* Parameters:
+  * `signal`: String with signal-id
+  * `state`: String "aspect_go" or "aspect_stop" or "aspect_caution" or "aspect_shunt" (not every signal supports every state)
+* Return value: None
+
+## Set a peripheral
+Set the aspect of a peripheral.
+* Endpoint: /controller/set-peripheral
+* Parameters:
+  * `verification-url`: String with url to verification file
+* Return values: None
+
+## Get the Interlocker
+Get the name of the interlocker in use.
+* Endpoint: /controller/get-interlocker
+* Parameters: None
+* Return Value:
+  * Single line string with the name of the interlocker
+
+## Set Interlocker
+Set an interlocker to use.
+* Endpoint: /controller/set-interlocker
+* Parameters:
+  * `interlocker`: String with the name of the installed interlocker to use
+* Return Values:
+  * Single line string with the name of the interlocker
+
+## Unset interlocker
+Unset an interlocker from use.
+* Endpoint: /controller/unset-interlocker
+* Parameters: 
+  * `interlocker`: String with the name of the interlocker#
+* Return values: None
+
