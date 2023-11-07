@@ -105,3 +105,64 @@ Unset an interlocker from use.
   * `interlocker`: String with the name of the interlocker#
 * Return values: None
 
+# Driver
+Select and drive a train that is on a railway platform
+## Grab a train
+Grab a train for driving
+* Endpoint: /driver/grab-train
+* Parameters:
+  * `train`: String with the name of the train
+  * `engine`: String with the name of the train engine
+* Return values:
+  * `session-id`: integer, number for identifing the servers current session
+  * `grab-id`: integer, number that identifies the train driver
+
+## Release Train
+Release Train
+* Endpoint: /driver-release-train
+* Parameters:
+  * `session-id`: Integer with session number
+  * `grab-id`: Integer with grab number
+* Return values: None
+
+## Request Route
+Request a route for a grabbed train from a source to a destination signal.
+* Endpoint: /driver/request-route
+* Parameters:
+  * `session-id`: Integer with session number
+  * `grab-id`: Integer with grab number
+  * `source`: 
+  * `destination`: 
+* Return values:
+  * Single line integer with route-id
+
+## Request Route Id
+Request a specific route ID for a grabbed train.
+* Endpoint: /driver/request-route-id
+* Parameters:
+  * `session-id`: Integer with session number
+  * `grab-id`: Integer with grab number
+  * `route-id`: Integer with route-id
+* Return values:
+  * Single line string with "granted"
+  
+## Get direction from a train
+Get a trains required physical driving direction for a given route
+* Endpoint: /driver/direction
+* Parameters:
+  * `train`: Single line string with the name of the train
+  * `route-id`: Integer with the ID of the route
+* Return Values:
+  * Single line String with "forwards" or "backwards"
+
+## Drive Route
+Drive a grabbed train along its granted route in automatic or manual mode
+* Endpoint: /driver/drive-route
+* Parameters:
+  * `session-id`: Integer with session number
+  * `grab-id`: Integer with grab number
+  * `route-id`: Integer with the route-id
+  * `mode`: String with mode "automatic"
+* Return values:
+  * Single line String: "Route [Route-ID] driving completed" when train has been driven.
+
