@@ -282,4 +282,108 @@ Get a list of peripherals of a train.
 * Return values: Multiline String 
   * Name of Peripheral and Status (String: "on" or "off")
 
+## Get Trackoutputs
+Get a list of travck outputs.
+* Endpoint: /monitor/track-outputs
+* Parameters: None
+* Return values: Multilinestring
+  * Id of Peripheral (String) and State of it (String: "on" or "off")
 
+## Get points
+Get a list of points.
+* Endpoint: /monitor/points
+* Parameters: None
+* Return values: Multilinestring
+  * Point-Id : String, with id of point
+  * State: String ("unknown", "normal", "reverse", "target state reached" or "target state not reached")
+
+## Get signals
+Get a list of signals.
+* Endpoint: /monitor/signals
+* Parameters: None
+* Return values: Multilinestring
+  * Signal-Id: String, with id of signal
+  * State: String ("unknown", "normal" or "reverse")
+
+## Get point aspect
+Get the aspect of a point.
+* Endpoint: /monitor/point-aspect
+* Parameters:
+  * `point`: String with id of the point
+* Return values:
+  * Point aspect string
+
+## Get signal aspect
+Get the aspect of a signal.
+* Endpoint: /monitor/signal-aspect
+* Parameters: 
+  * `signal`: String with signal id
+* Return values:
+  * Signal aspect string
+
+## Get segments
+Get a list of segments.
+* Endpoint: /monitor/segments
+* Parameters: None
+* Return values: Multilinestring
+  * Segment Id: String with id of Segment
+  * occupied: String is segment occupied (train-id or "unknown" when its occupied, "no" when it isn`t")
+
+## Get reversers
+Get a list of track loop reversers.
+* Endpoint: /monitor/reversers
+* Parameters: None
+* Return values: Multilinestring
+  * Reverser-Id: String with Reverser ID
+  * State: String("unknown", "on" or "off)
+
+## Get peripherals
+Get a list of peripherals.
+* Endpoint: /monitor/peripherals
+* Parameters: None
+* Return values: Multilinestring
+  * Peripheral ID: String
+  * State ID: String
+  * State: String
+
+## Get verification option
+Get whether plugins will be verified upon upload.
+* Endpoint: /monitor/verification-option
+* Parameters: None
+* Return values:
+  * `verification-enabled`: Boolean
+
+## Get verification url
+Get the URL to the verification server.
+* Endpoint: /monitor/verification-url
+* Parameters: None
+* Return values:
+  * `verification-url`: String with URL
+
+## Get granted routes
+Get a list of granted routes
+* Endpoint: /monitor/granted-routes
+* Parameters: None
+* Return values: Multiline String
+  * `route id`: String
+  * `train`: String
+
+## Get route
+Get the details of a route.
+* Endpoint: /monitor/route
+* Parameters: 
+  * `route-id`: String with id of the route
+* Return values:
+  * `route id`: String with route id
+  * `source signal`: String
+  * `destination signal`: String
+  * `orientation`: String ("clockwise" or "anticlockwise")
+  * `length`: Number (in cm XX.YY)
+  * `path`: List of Segments
+  * `sections`: List of sections
+  * `points`: List of points
+  * `confliction route ids`: List of routes
+  * `status`: None
+  * `granted confliction route ids`: String ("none" or list of numbers (route ids))
+  * `route clear`: String ("yes", "no")
+  * `granted train`: String ("none" or train id)
