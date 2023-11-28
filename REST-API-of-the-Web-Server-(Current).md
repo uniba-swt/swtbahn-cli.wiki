@@ -1,4 +1,4 @@
-The organisation of the API is based on the functionalities needed by different user roles: administrator, controller, driver, uploader, and monitor. The API end points are defined in the main function of the [server.c](https://github.com/uniba-swt/swtbahn-cli/blob/master/server/src/server.c) file. Note that all APIs called using [HTTP POST methods](https://www.w3schools.com/python/ref_requests_post.asp), whose parameters may include data and files. All APIs return an HTTP response, e.g., OK or HTTP_BAD_REQUEST.
+The organisation of the API is based on the functionalities needed by different user roles: administrator, controller, driver, uploader, and monitor. The API end points are defined in the main function of the [server.c](https://github.com/uniba-swt/swtbahn-cli/blob/master/server/src/server.c) file. Note that all APIs are called using [HTTP POST methods](https://www.w3schools.com/python/ref_requests_post.asp), whose parameters may include `data` and `files`. All APIs return an HTTP response, e.g., `OK` or `HTTP_BAD_REQUEST`.
 
 # Administrator
 Maintain overall control of a railway platform at all times.
