@@ -313,9 +313,9 @@ Get the aspect of a point.
 * Return values:
   * Point aspect string
 
-## Get signal aspect
+## Get signal aspects
 Get the aspect of a signal.
-* Endpoint: /monitor/signal-aspect
+* Endpoint: /monitor/signal-aspects
 * Parameters: 
   * `signal`: String with signal id
 * Return values:
