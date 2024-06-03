@@ -4,18 +4,21 @@ The organisation of the API is based on the functionalities needed by different 
 Maintain overall control of a railway platform at all times.
 ## Startup
 Start up the digital railway control boards and initialises the railway components (e.g., points, signals, trains) to defaults.
+* HTTP-Method: POST
 * Endpoint: /admin/startup
 * Parameters: None
 * Return values: None
 
 ## Shutdown
 Release all grabbed trains and shuts down the digital railway control boards.
+* HTTP-Method: POST
 * Endpoint: /admin/shutdown
 * Parameters: None
 * Return values: None
 
 ## Setting the Track Output
 Set the power state of all track outputs.
+* HTTP-Method: POST
 * Endpoint: /admin/set-track-output
 * Parameters: 
   * `state`: integer: 0 - off, 1 - stop, 2 - soft_stop, 3 - go, state for the requested power state of all trackoutput
@@ -23,6 +26,7 @@ Set the power state of all track outputs.
 
 ## Setting the Verification Option
 Set whether plugins will be verified upon upload.
+* HTTP-Method: POST
 * Endpoint: /admin/set-verification-option
 * Parameters:
   * `verification-option`: boolean, true (enable) or false (disable)
@@ -30,6 +34,7 @@ Set whether plugins will be verified upon upload.
 
 ## Setting the Verification url
 Set the URL of the verification server to use for verification on upload.
+* HTTP-Method: POST
 * Endpoint: /admin/set-verification-url
 * Parameters:
   * `verification-url`: string with the verification server url
@@ -37,6 +42,7 @@ Set the URL of the verification server to use for verification on upload.
 
 ## Releasing a train (forced)
 Release a grabbed train.
+* HTTP-Method: POST
 * Endpoint: /admin/release-train
 * Parameters:
   * `train`: string with the train's name
@@ -44,6 +50,7 @@ Release a grabbed train.
 
 ## Setting the speed of a train
 Set the DCC speed step of a train.
+* HTTP-Method: POST
 * Endpoint: /admin/set-dcc-train-speed
 * Parameters:
   * `train`: string with the train's name
@@ -55,6 +62,7 @@ Set the DCC speed step of a train.
 Select and control the tracklayout (points and signals) of a railway platform,.
 ## Release a route
 Release a route.
+* HTTP-Method: POST
 * Endpoint: /controller/release-route
 * Parameters:
   * `route-id`: string with route-id
@@ -62,6 +70,7 @@ Release a route.
 
 ## Set point
 Set the aspect of a point.
+* HTTP-Method: POST
 * Endpoint: /controller/set-point
 * Parameters:
   * `point`: string with point-id
@@ -70,6 +79,7 @@ Set the aspect of a point.
 
 ## Set a Signal
 Set the aspect of a signal.
+* HTTP-Method: POST
 * Endpoint: /controller/set-signal
 * Parameters:
   * `signal`: String with signal-id
@@ -78,6 +88,7 @@ Set the aspect of a signal.
 
 ## Set a peripheral
 Set the aspect of a peripheral.
+* HTTP-Method: POST
 * Endpoint: /controller/set-peripheral
 * Parameters:
   * `verification-url`: String with url to verification file
@@ -85,6 +96,7 @@ Set the aspect of a peripheral.
 
 ## Get the Interlocker
 Get the name of the interlocker in use.
+* HTTP-Method: POST
 * Endpoint: /controller/get-interlocker
 * Parameters: None
 * Return Value:
@@ -92,6 +104,7 @@ Get the name of the interlocker in use.
 
 ## Set Interlocker
 Set an interlocker to use.
+* HTTP-Method: POST
 * Endpoint: /controller/set-interlocker
 * Parameters:
   * `interlocker`: String with the name of the installed interlocker to use
@@ -100,6 +113,7 @@ Set an interlocker to use.
 
 ## Unset interlocker
 Unset an interlocker from use.
+* HTTP-Method: POST
 * Endpoint: /controller/unset-interlocker
 * Parameters: 
   * `interlocker`: String with the name of the interlocker#
@@ -108,7 +122,8 @@ Unset an interlocker from use.
 # Driver
 Select and drive a train that is on a railway platform
 ## Grab a train
-Grab a train for driving
+Grab a train for driving.
+* HTTP-Method: POST
 * Endpoint: /driver/grab-train
 * Parameters:
   * `train`: String with the name of the train
@@ -118,7 +133,8 @@ Grab a train for driving
   * `grab-id`: integer, number that identifies the train driver
 
 ## Release Train
-Release Train
+Release the train from the current session.
+* HTTP-Method: POST
 * Endpoint: /driver-release-train
 * Parameters:
   * `session-id`: Integer with session number
@@ -127,6 +143,7 @@ Release Train
 
 ## Request Route
 Request a route for a grabbed train from a source to a destination signal.
+* HTTP-Method: POST
 * Endpoint: /driver/request-route
 * Parameters:
   * `session-id`: Integer with session number
@@ -138,6 +155,7 @@ Request a route for a grabbed train from a source to a destination signal.
 
 ## Request Route Id
 Request a specific route ID for a grabbed train.
+* HTTP-Method: POST
 * Endpoint: /driver/request-route-id
 * Parameters:
   * `session-id`: Integer with session number
@@ -147,16 +165,18 @@ Request a specific route ID for a grabbed train.
   * Single line string with "granted"
   
 ## Get direction from a train
-Get a trains required physical driving direction for a given route
+Get a trains required physical driving direction for a given route.
+* HTTP-Method: POST
 * Endpoint: /driver/direction
 * Parameters:
   * `train`: Single line string with the name of the train
   * `route-id`: Integer with the ID of the route
 * Return Values:
-  * Single line String with "forwards" or "backwards"
+  * Single line String with "forwards" or "backwards" (The direction can be recognized by the labels of the doors, 1 for forwards, 2 for backwards)
 
 ## Drive Route
-Drive a grabbed train along its granted route in automatic or manual mode
+Drive a grabbed train along its granted route in automatic or manual mode.
+* HTTP-Method: POST
 * Endpoint: /driver/drive-route
 * Parameters:
   * `session-id`: Integer with session number
@@ -168,6 +188,7 @@ Drive a grabbed train along its granted route in automatic or manual mode
 
 ## Set speed
 Set the DCC speed of a grabbed train.
+* HTTP-Method: POST
 * Endpoint: /driver/set-dcc-train-speed
 * Parameters:
   * `session-id`: Integer with session number
@@ -178,6 +199,7 @@ Set the DCC speed of a grabbed train.
 
 ## Calibrate Speed Step
 Set the speed of a grabbed train to a in the configuration predefinied speed.
+* HTTP-Method: POST
 * Endpoint: /driver/set-calibrated-train-speed
 * Parameters:
   * `session-id`: Integer with session number
@@ -188,7 +210,8 @@ Set the speed of a grabbed train to a in the configuration predefinied speed.
 
 
 ## Emergency Stop
-Perform an emergency stop for a grabbed train
+Perform an emergency stop for a grabbed train.
+* HTTP-Method: POST
 * Endpoint: /driver/set-train-emergency-stop
 * Parameters:
   * `session-id`: Integer with session number
@@ -197,7 +220,8 @@ Perform an emergency stop for a grabbed train
 * Return values: None
 
 ## Set Train Peripheral [?]
-Set a peripheral of a grabbed train
+Set a peripheral of a grabbed train.
+* HTTP-Method: POST
 * Endpoint: /driver/set-train-peripheral
 * Parameters:
   * `session-id`: Integer with session number
@@ -210,6 +234,7 @@ Set a peripheral of a grabbed train
 # Upload
 ## Add an Engine
 Upload a train engine.
+* HTTP-Method: POST
 * Endpoint: /upload/engine
 * Parameters:
   * `file`: Enginefile
@@ -217,6 +242,7 @@ Upload a train engine.
 
 ## List Train engines
 Get a list of available train engines.
+* HTTP-Method: POST
 * Endpoint: /upload/refresh-engines
 * Parameters: None
 * Return values:
@@ -224,6 +250,7 @@ Get a list of available train engines.
    
 ## Remove an Engine
 Delete an uploaded train engine.
+* HTTP-Method: POST
 * Endpoint: /upload/remove-engine
 * Parameters:
   * `engine-name`: String with the name of the engine to remove
@@ -231,6 +258,7 @@ Delete an uploaded train engine.
 
 ## Add an Interlocker
 Upload an interlocker.
+* HTTP-Method: POST
 * Endpoint: /upload/interlocker
 * Parameters:
   * `file`: File of the Interlocker
@@ -239,6 +267,7 @@ Upload an interlocker.
 
 ## List interlockers
 Get a list of available interlockers.
+* HTTP-Method: POST
 * Endpoint: /upload/refresh-interlockers
 * Parameters: None
 * Return values:
@@ -246,6 +275,7 @@ Get a list of available interlockers.
 
 ## Remove an interlocker
 Delete an uploaded interlocker.
+* HTTP-Method: POST
 * Endpoint: /upload/remove-interlocker
 * Parameters: 
   * `interlocker-name`: String with the name of the interlocker to remove
@@ -254,7 +284,8 @@ Delete an uploaded interlocker.
 # Monitor
 Provide real-time state information of a railway platform.
 ## List Trains
-Get a list of trains.
+Get a list of trains which are currently registered on the track.
+* HTTP-Method: POST
 * Endpoint: /monitor/trains
 * Parameters: None
 * Return values:
@@ -262,6 +293,7 @@ Get a list of trains.
 
 ## Get State of a train
 Get the state of a train.
+* HTTP-Method: POST
 * Endpoint: /monitor/train-state
 * Parameters:
   * `train`: String with train_id / trainname
@@ -276,6 +308,7 @@ Get the state of a train.
 
 ## List peripherals
 Get a list of peripherals of a train.
+* HTTP-Method: POST
 * Endpoint: /monitor/train-peripherals
 * Parameters:
   * `train`: String with trainname
@@ -284,6 +317,7 @@ Get a list of peripherals of a train.
 
 ## Get Trackoutputs
 Get a list of travck outputs.
+* HTTP-Method: POST
 * Endpoint: /monitor/track-outputs
 * Parameters: None
 * Return values: Multilinestring
@@ -291,6 +325,7 @@ Get a list of travck outputs.
 
 ## Get points
 Get a list of points.
+* HTTP-Method: POST
 * Endpoint: /monitor/points
 * Parameters: None
 * Return values: Multilinestring
@@ -299,6 +334,7 @@ Get a list of points.
 
 ## Get signals
 Get a list of signals.
+* HTTP-Method: POST
 * Endpoint: /monitor/signals
 * Parameters: None
 * Return values: Multilinestring
@@ -307,22 +343,31 @@ Get a list of signals.
 
 ## Get point aspect
 Get the aspect of a point.
+* HTTP-Method: POST
 * Endpoint: /monitor/point-aspect
 * Parameters:
   * `point`: String with id of the point
 * Return values:
-  * Point aspect string
+  * Point aspect, can be following values:
+    * `normal`
+    * `reverse`
 
 ## Get signal aspect
 Get the aspect of a signal.
-* Endpoint: /monitor/signal-aspect
+* HTTP-Method: POST
+* Endpoint: /monitor/signal-aspects
 * Parameters: 
   * `signal`: String with signal id
 * Return values:
-  * Signal aspect string
+  * Signal aspect string, can be following values:
+    * `aspect_go`
+    * `aspect_stop`
+    * `aspect_caution`
+    * `aspect_shunt`
 
 ## Get segments
 Get a list of segments.
+* HTTP-Method: POST
 * Endpoint: /monitor/segments
 * Parameters: None
 * Return values: Multilinestring
@@ -331,6 +376,7 @@ Get a list of segments.
 
 ## Get reversers
 Get a list of track loop reversers.
+* HTTP-Method: POST
 * Endpoint: /monitor/reversers
 * Parameters: None
 * Return values: Multilinestring
@@ -339,6 +385,7 @@ Get a list of track loop reversers.
 
 ## Get peripherals
 Get a list of peripherals.
+* HTTP-Method: POST
 * Endpoint: /monitor/peripherals
 * Parameters: None
 * Return values: Multilinestring
@@ -348,6 +395,7 @@ Get a list of peripherals.
 
 ## Get verification option
 Get whether plugins will be verified upon upload.
+* HTTP-Method: GET
 * Endpoint: /monitor/verification-option
 * Parameters: None
 * Return values:
@@ -355,13 +403,15 @@ Get whether plugins will be verified upon upload.
 
 ## Get verification url
 Get the URL to the verification server.
+* HTTP-Method: POST
 * Endpoint: /monitor/verification-url
 * Parameters: None
 * Return values:
   * `verification-url`: String with URL
 
 ## Get granted routes
-Get a list of granted routes
+Get a list of granted routes along the trains which requested them on the current track.
+* HTTP-Method: POST
 * Endpoint: /monitor/granted-routes
 * Parameters: None
 * Return values: Multiline String
@@ -370,6 +420,7 @@ Get a list of granted routes
 
 ## Get route
 Get the details of a route.
+* HTTP-Method: POST
 * Endpoint: /monitor/route
 * Parameters: 
   * `route-id`: String with id of the route
