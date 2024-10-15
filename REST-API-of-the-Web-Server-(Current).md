@@ -130,7 +130,7 @@ Grab a train for driving.
   * `train`: string with the name of the train to grab
   * `engine`: string with the name of the train engine to use for defining the train's driving behaviour
 * Return value(s):
-  * String with the format "<session-id>,<grab-id>", where:
+  * String with the format "\<session-id>,\<grab-id>", where:
     * `session-id`: (long) integer, number for identifing the servers current session
     * `grab-id`: integer, number that identifies the train driver with respect to this specific train-grabbing action
   * No return value if this grab request is unsuccessful.
@@ -301,7 +301,7 @@ Get a list of trains and their grab-status. All trains configured in the config 
 * Endpoint: `/monitor/trains`
 * Parameters: None
 * Return value(s):
-  * Multiline String with info on all known trains, one line per train, where a line has the shape "<train-name> - grabbed: <yes/no>"; for example "cargo_db - grabbed: yes".
+  * Multiline String with info on all known trains, one line per train, where a line has the shape "\<train-name> - grabbed: \<yes/no>"; for example "cargo_db - grabbed: yes".
 
 ## Get state of a train
 Get the state of a train.
@@ -316,7 +316,7 @@ Get the state of a train.
     * `on block`: id of block which the train occupies if any
     * `orientation`: orientation of the train ("left" or "right")
     * `speed step`: the currently set DCC speed step
-    * `detected speed`: the speed converted to km/h (written as "<speed> km/h"), speed 0 if the train does not support reporting its speed in km/h
+    * `detected speed`: the speed converted to km/h (written as "\<speed> km/h"), speed 0 if the train does not support reporting its speed in km/h
     * `direction`: the driving direction of the train ("forwards" or "backwards")
 
 ## List train peripherals
@@ -326,7 +326,7 @@ Get a list of peripherals of a train.
 * Parameters:
   * `train`: string with the name of the train whose peripherals to get
 * Return value(s): 
-  * Multiline string, one line per peripheral, where a line has the shape "<peripheral-name> - state: <on/off>"
+  * Multiline string, one line per peripheral, where a line has the shape "\<peripheral-name> - state: \<on/off>"
 
 ## Get track outputs
 Get a list of track outputs.
@@ -334,7 +334,7 @@ Get a list of track outputs.
 * Endpoint: `/monitor/track-outputs`
 * Parameters: None
 * Return value(s): 
-  * Multiline string, one line per track output, where one track output line has the shape "<track-output-name> - state: <state-of-track-output>". The different values for the state are {off, stop, soft stop, go, go + ignore watchdog, prog, prog busy, busy, query, off}. Note that these may change depending on the version of BiDiB supported by the server.
+  * Multiline string, one line per track output, where one track output line has the shape "\<track-output-name> - state: \<state-of-track-output>". The different values for the state are {off, stop, soft stop, go, go + ignore watchdog, prog, prog busy, busy, query, off}. Note that these may change depending on the version of BiDiB supported by the server.
 
 ## Get points
 Get a list of points.
@@ -342,7 +342,7 @@ Get a list of points.
 * Endpoint: `/monitor/points`
 * Parameters: None
 * Return value(s): 
-  * Multiline string, one line per point, where one point line has the shape "<point-id> - state: <target-state-of-point> " (the trailing space is no typo). Additionally, for some points at the end of the line there's an additional entry about whether the target state has been reached; if present it says "(target state reached)" or "(target state not reached)" depending on the situation of the point. If such additional info is provided, no trailing space is present.
+  * Multiline string, one line per point, where one point line has the shape "\<point-id> - state: \<target-state-of-point> " (the trailing space is no typo). Additionally, for some points at the end of the line there's an additional entry about whether the target state has been reached; if present it says "(target state reached)" or "(target state not reached)" depending on the situation of the point. If such additional info is provided, no trailing space is present.
 
 ## Get signals
 Get a list of signals.
@@ -350,7 +350,7 @@ Get a list of signals.
 * Endpoint: `/monitor/signals`
 * Parameters: None
 * Return value(s): 
-  * Multiline string, one line per signal, where a line has the shape "<signal-id> - state: <target-state-of-signal>"
+  * Multiline string, one line per signal, where a line has the shape "\<signal-id> - state: \<target-state-of-signal>"
 
 ## Get point aspects
 Get the aspects that a particular point supports.
@@ -376,7 +376,7 @@ Get a list of segments with information about occupancy.
 * Endpoint: `/monitor/segments`
 * Parameters: None
 * Return value(s): 
-  * Multiline string, one line per segment, where a segment line has the shape "<segment-id> - occupied: <yes/no>". If occupied is "yes", and at least one dcc address has been detected on the segment, then the line also contains (appended) info on the occupying trains, in the shape of: " trains: <list-of-train-ids>", where in the list of train ids the entries are separated by ", ". If no train is known for a detected dcc address, the corresponding entry is "unknown".
+  * Multiline string, one line per segment, where a segment line has the shape "\<segment-id> - occupied: \<yes/no>". If occupied is "yes", and at least one dcc address has been detected on the segment, then the line also contains (appended) info on the occupying trains, in the shape of: " trains: \<list-of-train-ids>", where in the list of train ids the entries are separated by ", ". If no train is known for a detected dcc address, the corresponding entry is "unknown".
 
 ## Get reversers
 Get a list of (track loop) reversers.
@@ -384,7 +384,7 @@ Get a list of (track loop) reversers.
 * Endpoint: `/monitor/reversers`
 * Parameters: None
 * Return value(s): 
-  * Multiline string, one line per reverser, where a line has the shape "<reverser-id> - state: <unknown/off/on>"
+  * Multiline string, one line per reverser, where a line has the shape "\<reverser-id> - state: \<unknown/off/on>"
 
 ## Get peripherals
 Get a list of peripherals.
@@ -392,7 +392,7 @@ Get a list of peripherals.
 * Endpoint: `/monitor/peripherals`
 * Parameters: None
 * Return value(s): 
-  * Multiline string, one line per peripheral, where a line has the shape "<peripheral-id> - <peripheral-state-name>: <peripheral-state-value>"
+  * Multiline string, one line per peripheral, where a line has the shape "\<peripheral-id> - \<peripheral-state-name>: \<peripheral-state-value>"
 
 ## Get verification option
 Get whether train engines will be verified upon upload (Verifier not included in this project - only if swtbahn-verifier is setup and configured).
@@ -400,7 +400,7 @@ Get whether train engines will be verified upon upload (Verifier not included in
 * Endpoint: `/monitor/verification-option`
 * Parameters: None
 * Return value(s):
-  * String with shape "verification-enabled: <true/false>".
+  * String with shape "verification-enabled: \<true/false>".
 
 ## Get verification url
 Get the URL to the verification server currently configured (related to the not-yet-open-source swtbahn-verifier).
@@ -408,7 +408,7 @@ Get the URL to the verification server currently configured (related to the not-
 * Endpoint: `/monitor/verification-url`
 * Parameters: None
 * Return value(s):
-  * String with shape "verification-url: <currently-set-url>". If no URL is set, the url is represented in the string as "null".
+  * String with shape "verification-url: \<currently-set-url>". If no URL is set, the url is represented in the string as "null".
 
 ## Get granted routes
 Get a list of currently granted routes along with the trains which the routes are granted to.
@@ -416,7 +416,7 @@ Get a list of currently granted routes along with the trains which the routes ar
 * Endpoint: `/monitor/granted-routes`
 * Parameters: None
 * Return value(s): 
-  * Multiline string, one line per granted route, where a line has the shape "route id: <route-id> train: <id-of-train-to-which-the-route-is-granted>". If no routes are granted, it is the single line string "No granted routes" instead.
+  * Multiline string, one line per granted route, where a line has the shape "route id: \<route-id> train: \<id-of-train-to-which-the-route-is-granted>". If no routes are granted, it is the single line string "No granted routes" instead.
 
 ## Get route
 Get the details of a route.
@@ -425,7 +425,7 @@ Get the details of a route.
 * Parameters: 
   * `route-id`: string with id of the route whose details to get
 * Return value(s):
-  * Multiline string, with the following 'entries', one entry per line, in shape "<entry>: <value>". The entries as follows. Note that every entry except `route id` and `status` has two spaces preceding it on its line:
+  * Multiline string, with the following 'entries', one entry per line, in shape "\<entry>: \<value>". The entries as follows. Note that every entry except `route id` and `status` has two spaces preceding it on its line:
     * `route id`: route id
     * `source signal`: id of the source signal
     * `destination signal`: id of the destination signal
