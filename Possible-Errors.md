@@ -2,15 +2,15 @@
 
 ## Shortcircuit (caused by manual Intervention)
 When causing a manual shortcircuit while a train is driving a route, we expect following behaviour:
-1. Select one train
-2. Select one route
-3. Start the train
-4. Grab another train
-5. Wait until the train is nearly the destination
-6. Cause a shortcircuit by putting the train into a wrong switched point
+1. Select one train.
+2. Select one route.
+3. Start the train.
+4. Grab another train.
+5. Wait until the train is nearly the destination.
+6. Cause a shortcircuit by putting the train into a wrong switched point.
 
 Expected Behaviour:  
-7. (Driving) Train stops at destination
+7. (Driving) Train stops at destination.
 
 Possible Error:  
 7.A1 (Driving) Train continues to drive and doesnt stop at route or any other point.  
@@ -29,11 +29,10 @@ Steps for reproducing:
 6. While arriving and driving past the destination signal, repeatedly press a speed button except for the stop button.
 
 Expected Behaviour:  
-7. Trains stops triggered by the emergency break.
+7. Trains stops triggered by the emergency breaks because the destination signal was driven past.
 
 Possible Errors:  
-7.A1 Train get stopped by emergency break.  
-7.A2 Train starts (maybe event doesnt stop) driving.  
+7.A1 Train keeps driving after passing the destination signal.
 
 Notes:  
 * best replication method is a autoclicker with a interval of 15 ms.
