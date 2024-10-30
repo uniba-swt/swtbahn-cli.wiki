@@ -1,12 +1,14 @@
 # Physical
 
 ## Shortcircuit (caused by manual Intervention)
-When causing a manual shortcircuit while a train is driving a route, we expect following behaviour:
+When a shortcircuit occurs while a train is driving a route, the train might not stop at the destination signal.
+
+Steps for reproducing:  
 1. Select one train.
 2. Select one route.
 3. Start the train.
 4. Grab another train.
-5. Wait until the train is nearly the destination.
+5. Wait until the train is nearly at the destination signal.
 6. Cause a shortcircuit by putting the train into a wrong switched point.
 
 Expected Behaviour:  
