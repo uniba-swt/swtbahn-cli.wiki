@@ -13,8 +13,8 @@ Expected Behaviour:
 7. (Driving) Train stops at destination
 
 Possible Error:  
-7.A1 (Driving) Train continues to drive and doesnt stop at route or any other point.
-7.A2 Controlling the Train could be possible but not really stable reproducible until a complete system reboot (software restart) has be done. 
+7.A1 (Driving) Train continues to drive and doesnt stop at route or any other point.  
+7.A2 Controlling the Train could be possible but not really stable reproducible until a complete system reboot (software restart) has be done.   
 
 
 ## Speed overwrite (Game Client)
@@ -28,12 +28,12 @@ Steps for reproducing:
 5. Dont stop the train even it arrived the destination.
 6. Try to change speed while arriving the final segment of the route.
 
-Expected Behaviour:
+Expected Behaviour:  
 7. Trains stops triggered by the emergency break.
 
-Possible Errors:
-7.A1 Train get stopped by emergency break.
-7.B1 Train starts (maybe event doesnt stop) driving.
+Possible Errors:  
+7.A1 Train get stopped by emergency break.  
+7.B1 Train starts (maybe event doesnt stop) driving.  
 
-Notes:
+Notes:  
 * best replication method is a autoclicker with a interval of 15 ms.
