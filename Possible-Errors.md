@@ -9,10 +9,10 @@ When causing a manual shortcircuit while a train is driving a route, we expect f
 5. Wait until the train is nearly the destination
 6. Cause a shortcircuit by putting the train into a wrong switched point
 
-Expected Behaviour:
+Expected Behaviour:  
 7. (Driving) Train stops at destination
 
-Possible Error:
+Possible Error:  
 7.A1 (Driving) Train continues to drive and doesnt stop at route or any other point.
 7.A2 Controlling the Train could be possible but not really stable reproducible until a complete system reboot (software restart) has be done. 
 
