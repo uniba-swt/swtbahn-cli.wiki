@@ -1,8 +1,20 @@
 # Physical
 
-## Shortcircuit (need manual Intervention)
-* Start the train at one destination
-* Grab manually another train and create a shortcurcuit when the train (which drives the route) is near the destination
+## Shortcircuit (caused by manual Intervention)
+When causing a manual shortcircuit while a train is driving a route, we expect following behaviour:
+1. Select one train
+2. Select one route
+3. Start the train
+4. Grab another train
+5. Wait until the train is nearly the destination
+6. Cause a shortcircuit by putting the train into a wrong switched point
+
+Expected Behaviour:
+7. (Driving) Train stops at destination
+
+Possible Error:
+7.A1 (Driving) Train continues to drive and doesnt stop at route or any other point.
+7.A2 Controlling the Train could be possible but not really stable reproducible until a complete system reboot (software restart) has be done. 
 
 
 ## Speed overwrite (Game Client)
@@ -20,8 +32,8 @@ Expected Behaviour:
 7. Trains stops triggered by the emergency break.
 
 Possible Errors:
-7.1A Train get stopped by emergency break.
-7.1B Train starts (maybe event doesnt stop) driving.
+7.A1 Train get stopped by emergency break.
+7.B1 Train starts (maybe event doesnt stop) driving.
 
 Notes:
 * best replication method is a autoclicker with a interval of 15 ms.
