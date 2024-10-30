@@ -15,7 +15,7 @@ Expected Behaviour:
 7. (Driving) Train stops at destination.
 
 Possible Error:  
-7.A1 (Driving) Train continues to drive and doesnt stop at route or any other point.  
+7.A1 (Driving) Train continues to drive, i.e., the train doesn't stop at the destination signal.  
 7.A2 Controlling the Train could be possible but not really stable reproducible until a complete system reboot (software restart) has be done.   
 
 
@@ -27,7 +27,7 @@ Steps for reproducing:
 2. Select a train for driving.
 3. Select a destination.
 4. Set speed (here you can change speed over time).
-5. Dont stop the train in front of the destination signal (as one would usually do).
+5. Don't stop the train in front of the destination signal (as one would usually do).
 6. While arriving and driving past the destination signal, repeatedly press a speed button except for the stop button.
 
 Expected Behaviour:  
