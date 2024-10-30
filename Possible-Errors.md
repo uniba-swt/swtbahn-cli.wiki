@@ -21,12 +21,12 @@ Possible Error:
 When using the GameClient of the driver game, you can overwrite the emergency brake.
 
 Steps for reproducing:
-1. Open the game client
-2. Select a train for driving
-3. Select a destination
-4. Set speed (here you can change speed overtime)
-5. Dont stop the train even it arrived the destination.
-6. Try to change speed while arriving the final segment of the route.
+1. Open the game client.
+2. Select a train for driving.
+3. Select a destination.
+4. Set speed (here you can change speed over time).
+5. Dont stop the train at the last segment of the route (as one would usually do).
+6. Try to change speed while arriving the last segment of the route.
 
 Expected Behaviour:  
 7. Trains stops triggered by the emergency break.
