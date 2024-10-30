@@ -25,15 +25,15 @@ Steps for reproducing:
 2. Select a train for driving.
 3. Select a destination.
 4. Set speed (here you can change speed over time).
-5. Dont stop the train at the last segment of the route (as one would usually do).
-6. Try to change speed while arriving the last segment of the route.
+5. Dont stop the train in front of the destination signal (as one would usually do).
+6. While arriving and driving past the destination signal, repeatedly press a speed button except for the stop button.
 
 Expected Behaviour:  
 7. Trains stops triggered by the emergency break.
 
 Possible Errors:  
 7.A1 Train get stopped by emergency break.  
-7.B1 Train starts (maybe event doesnt stop) driving.  
+7.A2 Train starts (maybe event doesnt stop) driving.  
 
 Notes:  
 * best replication method is a autoclicker with a interval of 15 ms.
