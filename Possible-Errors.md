@@ -4,19 +4,19 @@
 When a shortcircuit occurs while a train is driving a route, the train might not stop at the destination signal.
 
 Steps for reproducing:  
-1. Select one train.
+1. Select one train (ex. cargo_db).
 2. Select one route.
-3. Start the train.
-4. Grab another train.
-5. Wait until the train is nearly at the destination signal.
-6. Cause a shortcircuit by putting the train into a wrong switched point.
+3. Start cargo_db.
+4. Grab another train (ex. cargo_green).
+5. Wait until cargo_db is nearly at the destination signal.
+6. Cause a shortcircuit by putting cargo_green into a wrong switched point.
 
 Expected Behaviour:  
-7. (Driving) Train stops at destination.
+7. (Driving) cargo_db stops before reaching the destination if it is on the same partition as the shortcircuit.
 
 Possible Error:  
-7.A1 (Driving) Train continues to drive, i.e., the train doesn't stop at the destination signal.  
-7.A2 Controlling the Train could be possible but not really stable reproducible until a complete system reboot (software restart) has be done.   
+7.A1 (Driving) cargo_db continues to drive, i.e., the train doesn't stop at the destination signal.  
+7.A2 Controlling the cargo_db could be possible but not really stable reproducible until a complete system reboot (software restart) has be done.   
 
 
 ## Speed overwrite (Game Client)
