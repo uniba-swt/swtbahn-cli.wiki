@@ -1,4 +1,4 @@
-Note: This wiki page is outdated as [the API overhaul pull request](https://github.com/uniba-swt/swtbahn-cli/pull/136) was merged on 25th September 2025. 
+Note: This wiki page is outdated as [the API overhaul pull request](https://github.com/uniba-swt/swtbahn-cli/pull/136) was merged on 25th September 2025. We will update this wiki page in the future to document the current state of the API. For now, the API documentation in form of an OpenAPI description of the API can be found in `swtbahn-cli/server/doc/api`.
 
 The organisation of the API is based on the functionalities needed by different user roles: administrator, controller, driver, uploader, and monitor. The API end points are defined in the `main` function of the [server.c](https://github.com/uniba-swt/swtbahn-cli/blob/master/server/src/server.c) file. Note that almost all parameters are passed via HTTP Post (form) data, not via the URL. The response code is used to indicate success or failure of a request. Usually the response code is 200 (`OK`), 400 (`Bad Request`), or 501 (`Not implemented`). For the exact response code behaviour, you do have to study the source code.
 
