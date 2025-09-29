@@ -1,3 +1,5 @@
+Note: This wiki page is outdated as [the API overhaul pull request](https://github.com/uniba-swt/swtbahn-cli/pull/136) was merged on 25th September 2025. On this page, we collected plans for how that very overhaul to the API might be done (in terms of what endpoints we wanted/thought could be useful). The wiki page will be updated at some point to keep ideas we might want to implement in future updates.
+
 The organisation of the API is based on the functionalities needed by different user roles: administrator, controller, driver, uploader, and monitor. The API end points are defined in the `main` function of the [server.c](https://github.com/uniba-swt/swtbahn-cli/blob/master/server/src/server.c) file. Note that all APIs are called using [HTTP POST methods](https://www.w3schools.com/python/ref_requests_post.asp), whose parameters may include `data` and `files`. All APIs return an HTTP response, e.g., `OK` or `HTTP_BAD_REQUEST`.
 
 ## Administrator
